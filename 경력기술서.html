@@ -1,0 +1,1507 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>경력기술서 - 장호진</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --line: #e4e8ef;
+      --text: #202632;
+      --muted: #687386;
+      --soft: #f0f4fb;
+      --primary: #2f6fed;
+      --primary-dark: #174eb6;
+      --green: #14a06f;
+      --chip: #eef3ff;
+      --shadow: 0 8px 24px rgba(32, 38, 50, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .document-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .document-tabs,
+    .document-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .document-nav a,
+    .document-nav button {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .document-nav a:hover,
+    .document-nav button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .document-nav button {
+      cursor: pointer;
+    }
+
+    .document-nav a[aria-current="page"] {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    @media (max-width: 640px) {
+      .document-nav {
+        display: block;
+      }
+
+      .document-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .document-tabs a {
+        text-align: center;
+      }
+
+      .document-actions {
+        margin-top: 8px;
+      }
+
+      .document-actions button {
+        width: 100%;
+      }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f4f8ff 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 34px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -80px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(47, 111, 237, 0.09);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text {
+      min-width: 0;
+    }
+
+    .hero-info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      max-width: 620px;
+    }
+
+    .hero-info {
+      min-width: 0;
+    }
+
+    .profile-photo {
+      display: block;
+      flex: 0 0 108px;
+      width: 108px;
+      aspect-ratio: 3 / 4;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid #dbe6ff;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(32, 38, 50, 0.08);
+      transform: translateX(220px);
+    }
+
+    .profile-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .resume-title {
+      margin: 0 0 8px;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+    }
+
+    .headline {
+      margin-top: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #263447;
+    }
+
+    .subheadline {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .hero-tag {
+      padding: 8px 12px;
+      background: #fff;
+      border: 1px solid #dce6ff;
+      color: var(--primary-dark);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .layout {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(32, 38, 50, 0.045);
+      padding: 26px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-size: 22px;
+      letter-spacing: -0.035em;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .intro p {
+      margin: 0 0 13px;
+      color: #344054;
+      font-size: 15px;
+    }
+
+    .intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 4fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .profile-grid .card {
+      margin-bottom: 0;
+    }
+
+    .profile-main {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .profile-side {
+      display: grid;
+      gap: 18px;
+      align-content: stretch;
+    }
+
+    .profile-side .card {
+      height: 100%;
+    }
+
+    .profile-side .section-title {
+      font-size: 20px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fbfcff;
+      min-height: 138px;
+    }
+
+    .metric-value {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+
+    .metric-title {
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.45;
+    }
+
+    .metric-desc {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .keyword-box {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .keyword-chip {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 38px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--chip);
+      border: 1px solid #dbe6ff;
+      color: var(--primary-dark);
+      font-size: 14px;
+      font-weight: 850;
+      white-space: nowrap;
+      width: 100%;
+    }
+
+    .keyword-chip small {
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .profile-side .keyword-chip {
+      white-space: normal;
+      line-height: 1.35;
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .education-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fbfcff;
+    }
+
+    .education-label {
+      display: inline-flex;
+      width: fit-content;
+      margin-bottom: 10px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .education-card h3 {
+      margin: 0 0 5px;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .education-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .thesis-box {
+      border: 1px solid #dbe6ff;
+      border-radius: 16px;
+      padding: 18px;
+      background: #f8fbff;
+    }
+
+    .thesis-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+      font-size: 14px;
+    }
+
+    .thesis-box h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .thesis-box p {
+      margin: 0;
+      color: #3d4656;
+      font-size: 14px;
+    }
+
+    .thesis-box ul {
+      margin: 0;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: #dce5f4;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -17px;
+      top: 25px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid var(--primary);
+      z-index: 1;
+    }
+
+    .career-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      background: #fff;
+    }
+
+    .career-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 13px;
+    }
+
+    .career-head h3 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .career-head p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .period {
+      flex: 0 0 auto;
+      height: fit-content;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f2f5f9;
+      color: #526070;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin: 6px 0;
+      color: #3d4656;
+      font-size: 14px;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .project-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .project-top h3 {
+      margin: 0 0 5px;
+      font-size: 20px;
+      letter-spacing: -0.035em;
+    }
+
+    .project-top span {
+      color: var(--primary);
+      font-weight: 850;
+      font-size: 13px;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 14px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-row+.project-row {
+      margin-top: 12px;
+    }
+
+    .project-row p {
+      margin: 0;
+      color: #3d4656;
+      font-size: 14px;
+    }
+
+    .label {
+      color: #738096;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .print-note {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .resume-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .resume-footer p {
+      margin: 3px 0;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 18px 12px 40px;
+      }
+
+      .document-nav a,
+      .document-nav button {
+        min-width: 0;
+        padding: 9px 5px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .hero,
+      .card {
+        padding: 20px;
+      }
+
+      .hero-info-row {
+        flex-direction: column;
+        gap: 14px;
+        max-width: none;
+      }
+
+      .profile-photo {
+        flex-basis: 82px;
+        width: 82px;
+        align-self: center;
+        transform: none;
+      }
+
+      .headline {
+        font-size: 18px;
+      }
+
+      .profile-grid,
+      .education-grid,
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-main,
+      .profile-side,
+      .card {
+        min-width: 0;
+      }
+
+      .career-head,
+      .project-top {
+        flex-wrap: wrap;
+      }
+
+      p,
+      li {
+        overflow-wrap: anywhere;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        background: #fff;
+        font-size: 11px;
+        line-height: 1.45;
+      }
+
+      .page {
+        max-width: none;
+        width: 100%;
+        padding: 0;
+      }
+
+      .top-bar,
+      .document-nav,
+      .print-note {
+        display: none !important;
+      }
+
+      .hero,
+      .card,
+      .career-card,
+      .project-card,
+      .metric-card {
+        box-shadow: none;
+      }
+
+      .hero {
+        padding: 16px;
+        margin-bottom: 10px;
+        border-radius: 12px;
+      }
+
+      .hero::after {
+        display: none;
+      }
+
+      .hero-content {
+        gap: 14px;
+      }
+
+      .hero-info-row {
+        gap: 12px;
+        max-width: 480px;
+      }
+
+      .profile-photo {
+        flex-basis: 72px;
+        width: 72px;
+        border-radius: 7px;
+        box-shadow: none;
+        transform: translateX(140px);
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .headline {
+        margin-top: 6px;
+        font-size: 15px;
+      }
+
+      .subheadline {
+        font-size: 12px;
+      }
+
+      .hero-tags {
+        gap: 5px;
+        margin-top: 12px;
+      }
+
+      .hero-tag {
+        padding: 4px 7px;
+        font-size: 10px;
+      }
+
+      .card {
+        padding: 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+
+      .section-title {
+        margin-bottom: 9px;
+        font-size: 15px;
+      }
+
+      .section-title::before {
+        height: 16px;
+      }
+
+      .profile-grid {
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .profile-main {
+        gap: 10px;
+      }
+
+      .profile-side {
+        gap: 10px;
+      }
+
+      .profile-side .card {
+        height: auto;
+      }
+
+      .intro p {
+        margin-bottom: 7px;
+        font-size: 11px;
+      }
+
+      .keyword-box {
+        gap: 5px;
+      }
+
+      .keyword-chip {
+        min-height: 28px;
+        padding: 5px 7px;
+        font-size: 10px;
+      }
+
+      .keyword-chip small {
+        font-size: 9px;
+      }
+
+      .education-grid,
+      .metric-grid {
+        gap: 7px;
+      }
+
+      .education-card,
+      .metric-card {
+        min-height: 0;
+        padding: 9px;
+        border-radius: 9px;
+      }
+
+      .education-label {
+        margin-bottom: 5px;
+        padding: 3px 7px;
+        font-size: 9px;
+      }
+
+      .education-card h3 {
+        font-size: 11px;
+      }
+
+      .education-card p,
+      .metric-desc {
+        font-size: 9px;
+      }
+
+      .thesis-box {
+        padding: 10px;
+        border-radius: 10px;
+      }
+
+      .thesis-box strong,
+      .thesis-box li {
+        font-size: 10px;
+      }
+
+      .thesis-box h3 {
+        font-size: 12px;
+      }
+
+      .metric-value {
+        margin-bottom: 4px;
+        font-size: 18px;
+      }
+
+      .metric-title {
+        font-size: 11px;
+      }
+
+      .timeline {
+        padding-left: 14px;
+      }
+
+      .timeline-item {
+        margin-bottom: 9px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .timeline-dot {
+        left: -14px;
+        top: 18px;
+        width: 10px;
+        height: 10px;
+        border-width: 3px;
+      }
+
+      .career-card,
+      .project-card {
+        padding: 12px;
+        border-radius: 10px;
+      }
+
+      .career-head {
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+      }
+
+      .career-head h3,
+      .project-top h3 {
+        font-size: 14px;
+      }
+
+      .career-head p,
+      .project-top span,
+      li,
+      .project-row p {
+        font-size: 10px;
+      }
+
+      .period {
+        padding: 4px 7px;
+        font-size: 9px;
+      }
+
+      .project-list {
+        gap: 9px;
+      }
+
+      .project-top {
+        margin-bottom: 9px;
+      }
+
+      .project-row {
+        grid-template-columns: 58px 1fr;
+        gap: 8px;
+        padding-top: 8px;
+      }
+
+      .project-row+.project-row {
+        margin-top: 7px;
+      }
+
+      .label {
+        font-size: 9px;
+      }
+
+      .hero,
+      .metric-card,
+      .career-card,
+      .project-card,
+      .education-card,
+      .thesis-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .resume-footer {
+        margin-top: 10px;
+        padding-top: 8px;
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <nav class="document-nav" aria-label="문서 전환">
+      <div class="document-tabs">
+        <a href="/career" aria-current="page">경력기술서</a>
+        <a href="/masters">석사 전공소개서</a>
+      </div>
+      <div class="document-actions">
+        <button type="button" onclick="window.print()">경력기술서 인쇄 · PDF 저장</button>
+      </div>
+    </nav>
+
+    <div class="top-bar">
+      <span class="badge">수질 1종·대기 2종 전자제품 제조업 환경기술인👷🏻‍♂️</span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-info-row">
+            <div class="hero-info">
+              <p class="resume-title">경력기술서</p>
+              <h1>장 호 진</h1>
+              <div class="headline">환경 인허가와 방지시설 운영을 연계하는 현장형 환경기술인</div>
+              <div class="subheadline">남, 1995년생(31세)</div>
+              <div class="subheadline">거주지 : 인천광역시 연수구 송도동</div>
+            </div>
+
+            <figure class="profile-photo">
+              <img src="profile.jpg" alt="장호진 증명사진">
+            </figure>
+          </div>
+
+          <div class="hero-tags">
+            <span class="hero-tag">통합환경허가 사후관리</span>
+            <span class="hero-tag">유해화학물질 법정관리</span>
+            <span class="hero-tag">환경 인허가·변경관리</span>
+            <span class="hero-tag">폐수·대기방지시설 운영개선</span>
+            <span class="hero-tag">환경관련 주요지표 모니터링</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="main">
+        <div class="profile-grid">
+          <div class="profile-main">
+
+            <section class="card intro">
+              <h2 class="section-title">소개</h2>
+
+              <p>
+                수질 1종·대기 2종 전자제품 제조업에서 환경관리 업무를 수행하며
+                통합환경, 유해화학물질, 폐기물·부산물, 환경 연간 보고 및 관계기관 점검 대응 실무를 경험했습니다.
+                IEPS, SEMS 운영자료를 와 배출·방지시설 현황을 관리하고,
+                생산설비 및 환경시설 변경사항을 환경법규와 연결하여 인허가 검토자료와 현장 증빙자료로 구체화했습니다.
+              </p>
+
+              <p>
+                유해화학물질 관리 업무에서는 취급물질·취급량과 저장·사용시설 현황을 관리하고, 설치·정기·수시검사 및 변경신고에 필요한 자료와 현장 증빙을 준비했으며, 화학사고 발생 시 현장
+                대응과 관계기관 후속조치를 지원했습니다. 또한 신규 공정약품 도입 시 MSDS를 기반으로 화학물질 규제 대상 여부, 신규 오염물질 발생 가능성, 기존 허가사항 및 방지시설에 미치는 영향을
+                사전에 검토했습니다.
+              </p>
+
+              <p>
+                14,000톤 규모 폐수처리시설과 22개소 대기방지시설의 운영 데이터를 관리하며 약품 사용량 절감 등 환경시설 운영 효율화도 수행했습니다.
+                현장의 설비·공정 변경사항을 파악하고, 환경 인허가와 배출·방지시설에 미치는 영향을 사전에 검토할 수 있다는 점이 저의 강점입니다.
+              </p>
+            </section>
+
+            <section class="card">
+              <h2 class="section-title">학력</h2>
+
+              <div class="education-grid">
+                <article class="education-card">
+                  <span class="education-label">학사</span>
+                  <h3>수원대학교 환경에너지공학과</h3>
+                  <p>2014.03 ~ 2020.02 · 졸업 · 학점 3.68/4.5</p>
+                </article>
+
+                <article class="education-card">
+                  <span class="education-label">석사</span>
+                  <h3>수원대학교 일반대학원 환경공학과</h3>
+                  <p>2020.03 ~ 2022.02 · 졸업 · 학점 4.15/4.5</p>
+                  <p>세부전공 : 생물학적 하수처리</p>
+                </article>
+              </div>
+
+              <div class="thesis-box">
+                <strong>석사 논문</strong>
+                <h3>
+                  지능형 하수처리장 구축을 위한 제거율 기반
+                  하수처리 자가진단 웹 애플리케이션에 관한 연구
+                </h3>
+                <ul>
+                  <li>
+                    하수처리 공정 이상상황을 진단하고 운전조건별 대응방안을 제시하는
+                    웹 애플리케이션 개발
+                  </li>
+                  <li>
+                    수질 데이터 분석, 공정 모델링 및 환경 데이터를 구조화하는 역량 확보
+                  </li>
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          <div class="profile-side">
+            <section class="card">
+              <h2 class="section-title">자격 / 어학</h2>
+
+              <div class="keyword-box">
+                <span class="keyword-chip">
+                  수질환경기사
+                  <small>2019.05</small>
+                </span>
+
+                <span class="keyword-chip">
+                  대기환경기사
+                  <small>2022.06</small>
+                </span>
+
+                <span class="keyword-chip">
+                  정보처리기사
+                  <small>2022.11</small>
+                </span>
+
+                <span class="keyword-chip">
+                  산업안전기사
+                  <small>2025.06</small>
+                </span>
+
+                <span class="keyword-chip">
+                  OPIc IH
+                  <small>2026.03</small>
+                </span>
+                <span class="keyword-chip">위험물산업기사<br>필기합격<small>2025.09</small></span>
+                <span class="keyword-chip">온실가스관리기사<br>필기합격<small>2026.09</small></span>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <section class="card">
+          <h2 class="section-title">주요 성과</h2>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <div class="metric-value">통합환경 관리</div>
+              <div class="metric-title">🌳 변경허가 및 사후관리 </div>
+              <div class="metric-desc">
+                IEPS 기록 및 보존 · 변경허가 보완 대응 · 사후관리
+              </div>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-value">유해화학물질 관리</div>
+              <div class="metric-title">⚛️ 정기·수시·설치검사 대응</div>
+              <div class="metric-desc">
+                검사자료 작성 및 현장 보완사항 관리
+              </div>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-value">4.1억↓</div>
+              <div class="metric-title">🏭 환경시설 운영 효율화</div>
+              <div class="metric-desc">
+                주요 지표 모니터링 및 운영 안정화로 약품 사용량 40% 절감
+              </div>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-value">5,000만 원↓</div>
+              <div class="metric-title">♻️ 폐기물 처리방법 변경</div>
+              <div class="metric-desc">
+                재활용 전환을 통한 연간 처리비 50% 절감
+              </div>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-value">5건</div>
+              <div class="metric-title">🧪 신규 공정약품 사전검토</div>
+              <div class="metric-desc">
+                법규 대상 여부 및 환경시설 영향 검토
+              </div>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-value">3건</div>
+              <div class="metric-title">🚒 화학사고 현장 대응</div>
+              <div class="metric-desc">
+                초기 방재 및 관계기관 후속조치 지원
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">경력</h2>
+
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+
+              <div class="career-card">
+                <div class="career-head">
+                  <div>
+                    <h3>인터플렉스</h3>
+                    <p>안전환경팀 / 환경관리 / 책임</p>
+                  </div>
+
+                  <span class="period">2024.09 ~ 재직 중 · 24개월</span>
+                </div>
+
+                <ul>
+                  <li>
+                    통합환경허가시스템 기록 및 보존, 배출·방지시설 운영기록 및
+                    허가조건 이행자료 관리
+                  </li>
+                  <li>
+                    생산설비·환경시설 변경 시 인허가 검토에 필요한 설비현황,
+                    가동정보, 오염물질 및 배출자료 작성·취합
+                  </li>
+                  <li>
+                    유해화학물질 취급시설 법정검사 대응 및 변경신고 검토자료
+                    작성 지원
+                  </li>
+                  <li>
+                    신규 공정약품 도입 시 화학물질 규제 대상 여부, 신규 오염물질
+                    및 폐수처리 영향 사전검토
+                  </li>
+                  <li>
+                    환경청·지자체 정기·수시 점검 대응, 연간 보고 수행 및
+                    수검자료 준비
+                  </li>
+                  <li>
+                    폐기물 신규·변경 인허가 자료 작성, 올바로시스템 운영 및
+                    지정·일반폐기물 배출관리
+                  </li>
+                  <li>
+                    폐수처리시설 및 대기방지시설 운영상태 점검, 환경설비
+                    유지보수와 협력업체 관리
+                  </li>
+                  <li>
+                    온실가스 명세서·산정계획서, 에너지사용량 신고,
+                    환경정보공개 및 ESG 평가자료 작성
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="career-card">
+                <div class="career-head">
+                  <div>
+                    <h3>헥코리아</h3>
+                    <p>수자원환경사업부 / 수자원 설계 / 사원</p>
+                  </div>
+                  <span class="period">2024.02 ~ 2024.09 · 8개월</span>
+                </div>
+                <ul>
+                  <li>설계도서·도면 검토</li>
+                  <li>설계자료 작성(CAD,GIS)</li>
+                  <li>강우, 홍수 모델링 및 시뮬레이션 수행(SWMM)</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-dot"></div>
+
+              <div class="career-card">
+                <div class="career-head">
+                  <div>
+                    <h3>한국수자원공사</h3>
+                    <p>물순환물환경R&amp;D실증센터 / 연구보조 / 인턴</p>
+                  </div>
+
+                  <span class="period">2023.03 ~ 2023.07 · 5개월</span>
+                </div>
+
+                <ul>
+                  <li>RO 기반 폐수·하수 재이용 기술 연구 지원</li>
+                  <li>수처리시설 온실가스 배출량 산정</li>
+                  <li>재이용수 사용처별 유해성평가 자료 조사</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">수행 업무</h2>
+
+          <div class="project-list">
+
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3>🌳 통합환경허가 변경관리 및 사후관리</h3>
+                </div>
+              </div>
+
+              <div class="project-row">
+                <div class="label">주요역할</div>
+                <p>
+                  통합환경 운영자료 관리 및 변경 인허가 검토자료 작성·취합
+                </p>
+              </div>
+
+              <div class="project-row">
+                <div class="label">수행내용</div>
+                <ul>
+                  <li>
+                    IEPS, SEMS 배출시설 가동시간, 자가측정, 약품·연료 사용량 등 월별 운영자료 관리
+                  </li>
+                  <li>
+                    생산·환경시설 변경 시 설비현황, 가동조건 및 오염물질 배출정보 확인
+                  </li>
+                  <li>
+                    변경 인허가 검토 및 관계기관 대응을 위한 기초·보완자료 작성
+                  </li>
+                  <li>
+                    허가사항과 현장 운영조건의 일치 여부 및 기록·보존
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3>⚛️ 유해화학물질 관리 및 관계기관 대응</h3>
+                </div>
+              </div>
+
+              <div class="project-row">
+                <div class="label">주요역할</div>
+                <p>
+                  유해화학물질 취급시설의 설치·정기·수시검사 대응 및 화학사고 후속조치
+                </p>
+              </div>
+
+              <div class="project-row">
+                <div class="label">수행내용</div>
+                <ul>
+                  <li>
+                    설치·정기·수시검사에 필요한 도면, 설비명세, 점검기록 및 현장 증빙자료 작성
+                  </li>
+                  <li>
+                    취급물질·취급량·저장·사용시설 현황 및 허가사항 확인
+                  </li>
+                  <li>
+                    검사자료와 실제 현장시설의 일치 여부 점검
+                  </li>
+                  <li>
+                    정기검사 보완사항 52건, 수시검사 보완사항 11건 정리 및 개선조치
+                  </li>
+                  <li>
+                    검사기관 및 관계기관 요청자료 작성과 보완 대응
+                  </li>
+                  <li>
+                    과산화수소 누출 등 화학사고 발생 시 작업자 대피, 방재작업 및 관계기관 후속조치 지원
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3>🏭 환경시설 운영 효율화</h3>
+                </div>
+              </div>
+
+              <div class="project-row">
+                <div class="label">주요역할</div>
+                <p>
+                  설계용량 14,000톤 규모 폐수처리시설 및
+                  22개소 대기방지시설 운영상태와 환경 데이터를 관리
+                </p>
+              </div>
+
+              <div class="project-row">
+                <div class="label">업무성과</div>
+                <ul>
+                  <li>
+                    폐수처리시설 자사 운영 전환과 운영 안정화로
+                    연간 약 4.1억 원 절감
+                  </li>
+                  <li>
+                    약품 투입기준 개선으로 연간 약품 사용량 40% 절감
+                  </li>
+                  <li>
+                    수질·약품·설비 가동정보를 시각화하여
+                    환경시설 이상징후 감시체계 구축
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3>♻️ 폐기물 인허가 및 올바로 시스템 운영</h3>
+                </div>
+              </div>
+
+              <div class="project-row">
+                <div class="label">주요역할</div>
+                <p>
+                  폐기물 처리업체 변경 검토, 인허가 자료 작성,
+                  올바로시스템 및 배출·보관 프로세스 관리
+                </p>
+              </div>
+
+              <div class="project-row">
+                <div class="label">업무성과</div>
+                <ul>
+                  <li>
+                    일반폐기물 처리방식을 소각에서 재활용으로 변경하여
+                    연간 약 5,000만 원 절감
+                  </li>
+                  <li>
+                    처리업체 허가범위와 처리방법을 확인하고
+                    변경 인허가 및 시스템 정보 반영
+                  </li>
+                  <li>
+                    지정·일반폐기물 보관상태, 배출기록 및
+                    인계서 관리체계 운영
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3>🧪 신규 공정약품 환경법규 및 처리영향 사전검토</h3>
+                </div>
+              </div>
+
+              <div class="project-row">
+                <div class="label">주요역할</div>
+                <p>
+                  신규 공정약품 도입 전 화학물질 규제 대상 여부와
+                  배출시설·방지시설 영향을 검토
+                </p>
+              </div>
+
+              <div class="project-row">
+                <div class="label">수행내용</div>
+                <ul>
+                  <li>
+                    MSDS의 CAS No., 구성성분, 함량 및 유해성 정보 확인
+                  </li>
+                  <li>
+                    유해화학물질 및 사고대비물질 해당 여부 검토
+                  </li>
+                  <li>
+                    신규 수질·대기오염물질 발생 가능성과 기존 허가사항
+                    영향 검토
+                  </li>
+                  <li>
+                    폐수처리 가능 여부와 생물학적·화학적 처리공정 영향,
+                    분리배출 필요성 검토
+                  </li>
+                  <li>
+                    생산부서와 약품 도입 전 배출 및 관리조건 협의
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3>📝 환경 연간 보고 및 점검 대응</h3>
+                </div>
+              </div>
+
+              <div class="project-row">
+                <div class="label">주요역할</div>
+                <p>
+                  수질·대기·폐기물 관련 연간 보고와
+                  환경청·지자체 지도점검 대응자료 작성
+                </p>
+              </div>
+
+              <div class="project-row">
+                <div class="label">수행내용</div>
+                <ul>
+                  <li>특정수질유해물질 배출량 및 전국오염원 조사</li>
+                  <li>폐수 위탁처리 실적 보고 및 수질·대기 확정배출량 산정</li>
+                  <li>수질오염물질 확정배출량 산정</li>
+                  <li>자가측정 결과와 배출·방지시설 운영기록 관리</li>
+                  <li>
+                    환경청·지자체 점검 시 허가자료, 운영일지 및 현장 증빙자료 준비
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+
+
+
+
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3>📊 기타 환경성과 및 공시 관리</h3>
+                </div>
+              </div>
+
+              <div class="project-row">
+                <div class="label">주요역할</div>
+                <p>
+                  온실가스 배출권거래제, 에너지사용량 신고,
+                  ESG 평가 및 환경정보공개 대응
+                </p>
+              </div>
+
+              <div class="project-row">
+                <div class="label">업무성과</div>
+                <ul>
+                  <li>
+                    온실가스 명세서·산정계획서 작성 및
+                    배출권 현황·매매 관리
+                  </li>
+                  <li>
+                    22개 항목 신규 공시로 ESG 환경부문 C등급에서 B등급으로 상승
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="resume-footer">
+      <p>본 경력기술서는 2026년 8월 기준으로 작성되었습니다.</p>
+      <p>
+        장호진 | 제조업 환경관리 |
+        연락처: 010-4915-1747 |
+        이메일: wkdghwls0623@gmail.com
+      </p>
+    </footer>
+  </main>
+</body>
+
+</html>
