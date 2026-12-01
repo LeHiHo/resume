@@ -1,0 +1,8 @@
+.DS_Store
+/0.05M EDTA.pdf
+/portfolio/
+/node_modules/
+/.next/
+/.vercel/
+/next-env.d.ts
+/*.tsbuildinfo

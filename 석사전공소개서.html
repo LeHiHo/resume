@@ -95,7 +95,7 @@
 
       .document-tabs {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .document-tabs a {
@@ -760,10 +760,11 @@
 
 <body>
   <main class="page">
-    <nav class="document-nav" aria-label="문서 전환">
+    <nav class="document-nav" aria-label="이력서 메뉴">
       <div class="document-tabs">
         <a href="/career">경력기술서</a>
         <a href="/masters" aria-current="page">석사 전공소개서</a>
+        <a href="/portfolio">포트폴리오</a>
       </div>
       <div class="document-actions">
         <button type="button" onclick="window.print()">석사 전공소개서 인쇄 · PDF 저장</button>

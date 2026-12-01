@@ -1,0 +1,248 @@
+:root {
+  --bg: #f5f7fa;
+  --paper: #fff;
+  --line: #e4e8ef;
+  --text: #202632;
+  --muted: #526072;
+  --primary: #2359be;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+    "Noto Sans KR", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+.page {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: 36px 20px 64px;
+}
+
+.document-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 18px;
+}
+
+.home-links { margin-block: 20px 0; }
+
+.document-nav a {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.document-nav a:hover { border-color: var(--primary); }
+
+.document-nav a[aria-current] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.page-heading {
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+
+.page-heading p {
+  max-width: 42rem;
+  margin: 16px 0 0;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+.project-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-keywords li {
+  padding: 4px 10px;
+  border: 1px solid #cddcf1;
+  border-radius: 999px;
+  background: #edf4ff;
+  color: #234b86;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.back-link {
+  display: inline-block;
+  margin-block-end: 16px;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.service-link {
+  display: inline-block;
+  margin-block-start: 22px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.service-link:hover { text-decoration: underline; }
+
+.project-grid,
+.implementation-steps,
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.project-grid { margin-block-start: 18px; }
+
+.project-link {
+  display: block;
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card,
+.feature-grid figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.project-link:hover h2 { text-decoration: underline; }
+
+.project-card img,
+.feature-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 15px 15px 0 0;
+}
+
+.project-card h2,
+.feature-grid h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.project-card h2 { padding: 16px 18px 0; }
+
+.project-card p,
+.feature-grid figcaption p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.project-card p { padding-inline: 18px; }
+
+.project-card-action {
+  display: inline-block;
+  margin: 14px 18px 18px;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.section-heading {
+  margin: 32px 0 4px;
+  font-size: 1.5rem;
+}
+
+.implementation-steps {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.implementation-steps li {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.implementation-steps h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.implementation-steps p,
+.project-stack {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.project-stack { margin-block-start: 12px; }
+.project-stack strong { margin-inline-end: 6px; }
+
+.gallery-note {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.feature-grid a {
+  display: block;
+  border-radius: 15px 15px 0 0;
+}
+
+.feature-grid figcaption { padding: 14px 16px 16px; }
+
+@media (max-width: 640px) {
+  .page { padding: 18px 12px 40px; }
+
+  .document-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .document-nav a {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+
+  .project-grid,
+  .implementation-steps,
+  .feature-grid { grid-template-columns: minmax(0, 1fr); }
+}

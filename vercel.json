@@ -1,31 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "/career",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/career",
-      "destination": "/경력기술서.html"
-    },
-    {
-      "source": "/masters",
-      "destination": "/석사전공소개서.html"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    }
-  ]
+  "framework": "nextjs"
 }
